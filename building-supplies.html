@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report Supplies Needed | City Wide of The Triad</title>
+<style>
+:root{--red:#D22730;--red-dark:#B01F27;--black:#2D2A26;--grey:#636466;--light:#F5F5F5;
+--border:#E5E5E5;--gold:#E5B423;--green:#2E7D4F;
+--shadow:0 1px 3px rgba(45,42,38,.08),0 4px 14px rgba(45,42,38,.06);
+--shadow-lift:0 4px 10px rgba(45,42,38,.10),0 10px 28px rgba(45,42,38,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Verdana,'Liberation Sans','DejaVu Sans',Geneva,Tahoma,sans-serif;
+color:var(--black);background:var(--light);font-size:14px;line-height:1.6}
+a{color:var(--red);text-decoration:none}
+.hidden{display:none !important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+.hero{color:#fff;background:linear-gradient(180deg,#26231f 0%,var(--black) 75%)}
+.hero .wrap{padding-top:30px;padding-bottom:34px}
+.crumb{font-size:11.5px;color:#bdb9b3}
+.crumb a{color:#fff;font-weight:700}
+.hero h1{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin-top:8px}
+.hero h1::after{content:"";display:block;width:56px;height:4px;background:var(--red);border-radius:2px;margin-top:11px}
+.hero p{color:#cfcdc9;margin-top:12px;max-width:680px;font-size:13.5px}
+
+.note{background:#fff8e6;border:1px solid #f1dfa6;border-radius:10px;padding:12px 16px;font-size:12.5px;margin-top:22px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:22px 24px;margin-top:16px}
+.panel h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+label.f{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+label.f .req{color:var(--red)}
+input,select,textarea{width:100%;font-family:inherit;font-size:13.5px;border:1.5px solid var(--border);border-radius:9px;padding:9px 11px;background:#fff;color:var(--black);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:70px;resize:vertical}
+.hint{font-size:11.5px;color:var(--grey);margin-top:4px}
+.bad{border-color:var(--red) !important;background:#fff6f6}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover{border-color:var(--red)}
+.opt.on{border-color:var(--red);background:#fdf2f2;box-shadow:0 0 0 2px rgba(210,39,48,.15)}
+.opt b{display:block;font-size:14px}
+.opt span{font-size:12px;color:var(--grey)}
+.opts.bad{border:1.5px solid var(--red);border-radius:14px;padding:6px}
+
+.bline{display:flex;gap:8px;margin-top:8px}
+.bline .rm{flex:none;width:40px;background:none;border:1.5px solid var(--border);border-radius:9px;color:var(--grey);font-size:16px;cursor:pointer}
+.bline .rm:hover{border-color:var(--red);color:var(--red)}
+.addline{margin-top:10px;background:none;border:1.5px dashed var(--border);border-radius:9px;padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--black);cursor:pointer}
+.addline:hover{border-color:var(--red);color:var(--red)}
+
+.submit{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;font-family:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:12px 22px;border:none;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-dark)}
+.btn.solid:disabled{opacity:.6;cursor:default}
+.btn.outline{background:#fff;border:1.5px solid var(--border);color:var(--black)}
+.msg{font-size:12.5px;font-weight:700}
+.msg.err{color:var(--red)}
+.done{text-align:center;padding:34px 24px}
+.done .check{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.done h2{font-size:19px}
+.done p{color:var(--grey);font-size:13px;margin-top:6px}
+
+footer{border-top:1px solid var(--border);padding:22px 0;margin-top:44px;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--grey);max-width:1160px}
+
+.cat h4{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:18px 0 6px}
+.cat:first-child h4{margin-top:0}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
+.item .txt{flex:1;min-width:0}
+.item b{display:block;font-size:13.5px}
+.item small{display:block;font-size:12px;color:var(--grey)}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:18px;font-weight:700;cursor:pointer;color:var(--black);line-height:1}
+.step button:hover{border-color:var(--red);color:var(--red)}
+.step span{min-width:24px;text-align:center;font-weight:700}
+.item.on{background:#fdf2f2;margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:8px}
+.picked{font-size:12.5px;font-weight:700;color:var(--grey);margin-top:12px}
+
+</style>
+<style id="brand">
+.head{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(45,42,38,.10)}
+.head .bar{max-width:1160px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:14px;position:relative;background:none;border-radius:0;overflow:visible}
+.head .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none}
+.head .logo img{height:24px;width:auto;display:block}
+.head .logo span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border-left:2px solid var(--border);padding-left:10px}
+.head nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+.head nav a{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--black);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.head nav a:hover,.head nav a.cur{color:var(--red)}
+.head nav a.hubbtn{background:var(--red);color:#fff;margin-left:6px;padding:8px 14px}
+.head nav a.hubbtn:hover{background:var(--red-dark);color:#fff}
+.head .menubtn{display:none;margin-left:auto;background:none;border:1.5px solid var(--border);border-radius:8px;font-size:16px;padding:4px 10px;cursor:pointer;color:var(--black)}
+@media(max-width:1060px){
+  .head .t{display:none}
+  .head .menubtn{display:block}
+  .head nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 14px;box-shadow:0 8px 16px rgba(45,42,38,.12)}
+  .head nav.open{display:flex}
+  .head nav a.hubbtn{margin:6px 0 0;text-align:center}
+}
+@media(max-width:420px){.head .logo span{display:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23D22730%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Verdana,sans-serif%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ECW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="head">
+  <div class="bar">
+    <a class="logo" href="./"><img src="https://emailer.emfluence.com/clients/citywide/uploadedfiles/signature_logo.png" alt="City Wide Facility Solutions" width="172" height="24"><span>of The Triad</span></a>
+    <button class="menubtn" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">&#9776;</button>
+    <nav id="mainnav"><a href="opportunities.html">Opportunities</a><a href="new-vendors.html">New Vendors</a><a href="invoice.html">Submit Invoice</a><a href="upload.html">Upload Docs</a><a href="cleaner-roster.html">Crew Changes</a><a class="hubbtn" href="./">Vendor Hub</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Vendor Hub</a> / Report Supplies Needed</div>
+    <h1>Report Supplies a Building Needs</h1>
+    <p>In a building and see it running low? Tell us what it needs: paper, soap, liners, air care and restroom stock. No brands or part numbers needed. This is a report, not an order, and nothing is charged to you.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="note"><b>How this works:</b> pick what the building is low on and roughly how many. Your report goes to the City Wide operations team, who work out the next step with the customer. This form never bills you.</div>
+
+  <form id="sform" novalidate>
+    <div class="panel">
+      <h3>Who &amp; where</h3>
+      <div class="row">
+        <div><label class="f">Your Name <span class="req">*</span></label><input id="contact" autocomplete="name"></div>
+        <div><label class="f">Company Name <span class="req">*</span></label><input id="company"></div>
+        <div><label class="f">Email <span class="req">*</span></label><input id="email" type="email"><div class="hint">A copy of your report goes here.</div></div>
+        <div><label class="f">Phone</label><input id="phone" type="tel"></div>
+        <div><label class="f">Building / Location <span class="req">*</span></label><input id="building" placeholder="The building that needs supplies"></div>
+        <div><label class="f">City</label><select id="city"><option value="">Select</option><option>Greensboro</option><option>Winston-Salem</option><option>High Point</option><option>Burlington</option><option>Other</option></select></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>What does the building need? <span style="color:var(--red)">*</span></h3>
+      <div id="items"></div>
+      <div class="picked" id="picked">Nothing picked yet.</div>
+    </div>
+
+    <div class="panel">
+      <h3>Anything else</h3>
+      <textarea id="comments" placeholder="Items not listed, dispenser type, which restroom or floor, scent preference..."></textarea>
+      <div class="submit">
+        <button class="btn solid" type="submit" id="sendbtn">Send Report</button>
+        <span class="msg" id="msg"></span>
+      </div>
+    </div>
+  </form>
+
+  <div id="doneview" class="hidden">
+    <div class="panel done">
+      <div class="check">&#10003;</div>
+      <h2>Report sent</h2>
+      <p id="donetext"></p>
+      <p style="margin-top:10px"><b>Dispenser photos help.</b> If an item needs matching to a dispenser, text or email photos of the dispensers to your City Wide contact.</p>
+      <div class="submit" style="justify-content:center">
+        <a class="btn outline" href="./">Back to the Vendor Hub</a>
+        <button class="btn solid" type="button" onclick="location.reload()">Report another building</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>CAVU NC LLC dba City Wide Facility Solutions &middot; Vendor Resource Hub</div>
+    <div>Questions? (919) 909-2008</div>
+  </div>
+</footer>
+
+<script>
+var ENDPOINT = "https://script.google.com/macros/s/AKfycby3bAwpQBnvPWilYCO1C1Y1d1lmmYvpPzMLeKby3q3TfYooGTOLChwSm7zQ_0EWygHfiA/exec";
+var CATALOG = [
+{"c": "Paper Towels", "n": "Multifold Paper Towels", "d": "Z-fold, C-fold, or M-fold for universal wall-mounted dispensers.", "p": 0},
+{"c": "Paper Towels", "n": "Singlefold Towels", "d": "Thicker single-fold paper, common in older buildings.", "p": 0},
+{"c": "Paper Towels", "n": "Roll Towels for Manual Dispensers", "d": "Hardwound roll towels for manual pull dispensers. 7.5 to 8 inch rolls.", "p": 0},
+{"c": "Paper Towels", "n": "Roll Towels for Automatic Dispensers", "d": "Touchless systems. We match the core or proprietary refill your dispenser needs.", "p": 0},
+{"c": "Paper Towels", "n": "Centerpull Towels", "d": "Pulled from the center of the roll. Break rooms, kitchens, and utility sinks.", "p": 0},
+{"c": "Paper Towels", "n": "Perforated Kitchen Roll Towels", "d": "Household-style rolls for breakrooms and spill cleanup.", "p": 0},
+{"c": "Toilet Paper", "n": "Standard Toilet Paper Rolls", "d": "Household-size rolls with higher sheet count for standard dispensers.", "p": 0},
+{"c": "Toilet Paper", "n": "Jumbo Roll Toilet Paper (JRT)", "d": "9 or 12 inch rolls for high-traffic restrooms. Needs a JRT dispenser.", "p": 0},
+{"c": "Toilet Paper", "n": "Mini Jumbo Roll", "d": "Between standard and jumbo. Often in dual-roll dispensers.", "p": 0},
+{"c": "Toilet Paper", "n": "Coreless Toilet Paper", "d": "No core, more paper per roll, fewer changeouts. Needs a coreless dispenser.", "p": 0},
+{"c": "Soap & Sanitizer", "n": "Foaming Hand Soap Cartridges", "d": "We match the dispenser system on your wall, whatever brand it is.", "p": 0},
+{"c": "Soap & Sanitizer", "n": "Bulk Pourable Soap", "d": "Gallon jugs or 5-gallon buckets for refillable reservoir dispensers.", "p": 0},
+{"c": "Soap & Sanitizer", "n": "Hand Sanitizer Cartridges", "d": "Touchless or manual. We match proprietary systems to your dispenser.", "p": 0},
+{"c": "Soap & Sanitizer", "n": "Bulk Gallon Hand Sanitizer", "d": "For pump bottles and large refillable dispensers.", "p": 0},
+{"c": "Soap & Sanitizer", "n": "Counter Pump Soap Bottles", "d": "Stand-alone pump bottles for sinks without a wall dispenser.", "p": 0},
+{"c": "Trash Liners", "n": "Small Office Can Liners, 7 to 10 Gallon", "d": "Desk-side cans and restroom stall bins. About 24x24 inches.", "p": 0},
+{"c": "Trash Liners", "n": "Medium Trash Liners, 12 to 16 Gallon", "d": "Under-sink breakroom cans and small kitchenettes. About 24x33 inches.", "p": 0},
+{"c": "Trash Liners", "n": "Janitorial Can Liners, 40 to 45 Gallon", "d": "Breakroom, kitchen, and restroom station cans. About 40x48 inches.", "p": 0},
+{"c": "Trash Liners", "n": "Rolling Container Liners, 44 to 55 Gallon", "d": "Large rolling cans on carts and nightly bulk collection. About 38x58 inches.", "p": 0},
+{"c": "Restroom", "n": "Toilet Seat Covers", "d": "Half-fold covers for standard seat cover dispensers.", "p": 0},
+{"c": "Restroom", "n": "Urinal Screens", "d": "Deodorizing screens. Tell us a scent preference in the comments if you have one.", "p": 0},
+{"c": "Restroom", "n": "Toilet Bowl and Rim Clips", "d": "Bowl and rim air care clips for stalls.", "p": 0},
+{"c": "Restroom", "n": "Urinal Mats", "d": "Floor mats that stop splash damage under urinals.", "p": 0},
+{"c": "Air Care", "n": "Air Freshener Dispenser Refills", "d": "Metered aerosol or passive refills. We match the dispenser on the wall.", "p": 0},
+{"c": "Air Care", "n": "Air Freshener Sprays and Gels", "d": "Stand-alone cans and gel air care, no dispenser needed.", "p": 0},
+{"c": "Feminine Hygiene", "n": "Feminine Hygiene Dispenser Stock", "d": "Tampons and pads for restroom vending dispensers.", "p": 0},
+{"c": "Feminine Hygiene", "n": "Waxed Disposal Liners", "d": "Kraft receptacle liners for stall disposal units.", "p": 0}
+];
+var qtys = {};
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+(function(){
+  var html = "", last = "";
+  CATALOG.forEach(function(it, i){
+    if(it.c !== last){ if(last) html += "</div>"; html += '<div class="cat"><h4>' + esc(it.c) + '</h4>'; last = it.c; }
+    html += '<div class="item" id="it' + i + '"><div class="txt"><b>' + esc(it.n) + '</b><small>' + esc(it.d) + '</small></div>' +
+      '<div class="step"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Less">&minus;</button><span id="q' + i + '">0</span>' +
+      '<button type="button" data-i="' + i + '" data-d="1" aria-label="More">+</button></div></div>';
+  });
+  $("items").innerHTML = html + "</div>";
+  $("items").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-i]"); if(!b) return;
+    var i = +b.getAttribute("data-i"), q = Math.max(0, Math.min(99, (qtys[i] || 0) + (+b.getAttribute("data-d"))));
+    if(q) qtys[i] = q; else delete qtys[i];
+    $("q" + i).textContent = q; $("it" + i).classList.toggle("on", q > 0);
+    var n = Object.keys(qtys).length;
+    $("picked").textContent = n ? n + " item" + (n === 1 ? "" : "s") + " picked." : "Nothing picked yet.";
+    $("items").parentNode.classList.remove("bad");
+  });
+})();
+
+document.addEventListener("input", function(e){ if(e.target.classList) e.target.classList.remove("bad"); });
+
+$("sform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = $("msg"); msg.className = "msg err"; msg.textContent = "";
+  var bad = ["contact","company","email","building"].map($).filter(function(el){ return !el.value.trim(); });
+  if($("email").value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) bad.push($("email"));
+  var items = Object.keys(qtys).map(function(k){ return { category: CATALOG[k].c, name: CATALOG[k].n, qty: qtys[k] }; });
+  if(!items.length && !$("comments").value.trim()){ $("items").parentNode.classList.add("bad"); bad.push($("items")); }
+  if(bad.length){
+    bad.forEach(function(el){ el.classList.add("bad"); });
+    msg.textContent = items.length || $("comments").value.trim() ? "Please fill in the highlighted fields." : "Pick at least one item, or describe what's needed under Anything else.";
+    bad[0].scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  var payload = { formType:"supplies", contact:$("contact").value.trim(), company:$("company").value.trim(),
+    email:$("email").value.trim(), phone:$("phone").value.trim(), building:$("building").value.trim(),
+    city:$("city").value, items:items, comments:$("comments").value.trim() };
+  var btn = $("sendbtn"); btn.disabled = true; btn.textContent = "Sending...";
+  fetch(ENDPOINT, {method:"POST", body:JSON.stringify(payload), headers:{"Content-Type":"text/plain;charset=utf-8"}})
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error(res && res.error ? res.error : "Something went wrong");
+      $("donetext").textContent = "City Wide has your report for " + payload.building + (items.length ? " (" + items.length + " item" + (items.length === 1 ? "" : "s") + ")" : "") + ". Nothing is billed to you. A copy is on its way to " + payload.email + ".";
+      $("sform").classList.add("hidden"); document.querySelector(".note").classList.add("hidden");
+      $("doneview").classList.remove("hidden"); window.scrollTo({top:0, behavior:"smooth"});
+    })
+    .catch(function(err){
+      btn.disabled = false; btn.textContent = "Send Report";
+      msg.textContent = "We could not send that (" + err.message + "). Please try again, or call (919) 909-2008.";
+    });
+});
+</script>
+</body>
+</html>

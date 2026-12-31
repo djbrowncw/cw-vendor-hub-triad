@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow Service Report | City Wide of The Triad</title>
+<style>
+:root{--red:#D22730;--red-dark:#B01F27;--black:#2D2A26;--grey:#636466;--light:#F5F5F5;
+--border:#E5E5E5;--gold:#E5B423;--green:#2E7D4F;
+--shadow:0 1px 3px rgba(45,42,38,.08),0 4px 14px rgba(45,42,38,.06);
+--shadow-lift:0 4px 10px rgba(45,42,38,.10),0 10px 28px rgba(45,42,38,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Verdana,'Liberation Sans','DejaVu Sans',Geneva,Tahoma,sans-serif;
+color:var(--black);background:var(--light);font-size:14px;line-height:1.6}
+a{color:var(--red);text-decoration:none}
+.hidden{display:none !important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+.hero{color:#fff;background:linear-gradient(180deg,#26231f 0%,var(--black) 75%)}
+.hero .wrap{padding-top:30px;padding-bottom:34px}
+.crumb{font-size:11.5px;color:#bdb9b3}
+.crumb a{color:#fff;font-weight:700}
+.hero h1{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin-top:8px}
+.hero h1::after{content:"";display:block;width:56px;height:4px;background:var(--red);border-radius:2px;margin-top:11px}
+.hero p{color:#cfcdc9;margin-top:12px;max-width:680px;font-size:13.5px}
+
+.note{background:#fff8e6;border:1px solid #f1dfa6;border-radius:10px;padding:12px 16px;font-size:12.5px;margin-top:22px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:22px 24px;margin-top:16px}
+.panel h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+label.f{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+label.f .req{color:var(--red)}
+input,select,textarea{width:100%;font-family:inherit;font-size:13.5px;border:1.5px solid var(--border);border-radius:9px;padding:9px 11px;background:#fff;color:var(--black);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:70px;resize:vertical}
+.hint{font-size:11.5px;color:var(--grey);margin-top:4px}
+.bad{border-color:var(--red) !important;background:#fff6f6}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover{border-color:var(--red)}
+.opt.on{border-color:var(--red);background:#fdf2f2;box-shadow:0 0 0 2px rgba(210,39,48,.15)}
+.opt b{display:block;font-size:14px}
+.opt span{font-size:12px;color:var(--grey)}
+.opts.bad{border:1.5px solid var(--red);border-radius:14px;padding:6px}
+
+.bline{display:flex;gap:8px;margin-top:8px}
+.bline .rm{flex:none;width:40px;background:none;border:1.5px solid var(--border);border-radius:9px;color:var(--grey);font-size:16px;cursor:pointer}
+.bline .rm:hover{border-color:var(--red);color:var(--red)}
+.addline{margin-top:10px;background:none;border:1.5px dashed var(--border);border-radius:9px;padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--black);cursor:pointer}
+.addline:hover{border-color:var(--red);color:var(--red)}
+
+.submit{margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;font-family:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:12px 22px;border:none;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-dark)}
+.btn.solid:disabled{opacity:.6;cursor:default}
+.btn.outline{background:#fff;border:1.5px solid var(--border);color:var(--black)}
+.msg{font-size:12.5px;font-weight:700}
+.msg.err{color:var(--red)}
+.done{text-align:center;padding:34px 24px}
+.done .check{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.done h2{font-size:19px}
+.done p{color:var(--grey);font-size:13px;margin-top:6px}
+
+footer{border-top:1px solid var(--border);padding:22px 0;margin-top:44px;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--grey);max-width:1160px}
+
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+@media(max-width:560px){.ticks{grid-template-columns:1fr}}
+.ticks label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;background:#fff}
+.ticks label:has(input:checked){border-color:var(--red);background:#fdf2f2}
+.ticks input{width:18px;height:18px;flex:none;accent-color:var(--red);margin-top:1px}
+.ticks small{display:block;font-size:11.5px;color:var(--grey)}
+.sect{border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fcfcfc}
+.sect h4{font-size:13px;margin-bottom:8px}
+.warnbox{background:#fff8e6;border:1px solid #f1dfa6;border-radius:10px;padding:12px 16px;font-size:12.5px;margin-top:16px}
+.warnbox b{display:block;margin-bottom:4px}
+.photos .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photos .thumbs div{position:relative}
+.photos .thumbs img{width:78px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.photos .thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:none;background:var(--black);color:#fff;font-size:12px;cursor:pointer}
+.gps{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gps .st{font-size:12.5px;color:var(--grey)}
+.gps .st.ok{color:var(--green);font-weight:700}
+input[type=file]{padding:7px}
+
+</style>
+<style id="brand">
+.head{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(45,42,38,.10)}
+.head .bar{max-width:1160px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:14px;position:relative;background:none;border-radius:0;overflow:visible}
+.head .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none}
+.head .logo img{height:24px;width:auto;display:block}
+.head .logo span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border-left:2px solid var(--border);padding-left:10px}
+.head nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+.head nav a{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--black);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.head nav a:hover,.head nav a.cur{color:var(--red)}
+.head nav a.hubbtn{background:var(--red);color:#fff;margin-left:6px;padding:8px 14px}
+.head nav a.hubbtn:hover{background:var(--red-dark);color:#fff}
+.head .menubtn{display:none;margin-left:auto;background:none;border:1.5px solid var(--border);border-radius:8px;font-size:16px;padding:4px 10px;cursor:pointer;color:var(--black)}
+@media(max-width:1060px){
+  .head .t{display:none}
+  .head .menubtn{display:block}
+  .head nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 14px;box-shadow:0 8px 16px rgba(45,42,38,.12)}
+  .head nav.open{display:flex}
+  .head nav a.hubbtn{margin:6px 0 0;text-align:center}
+}
+@media(max-width:420px){.head .logo span{display:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23D22730%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Verdana,sans-serif%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ECW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="head">
+  <div class="bar">
+    <a class="logo" href="./"><img src="https://emailer.emfluence.com/clients/citywide/uploadedfiles/signature_logo.png" alt="City Wide Facility Solutions" width="172" height="24"><span>of The Triad</span></a>
+    <button class="menubtn" aria-label="Menu" onclick="document.getElementById('mainnav').classList.toggle('open')">&#9776;</button>
+    <nav id="mainnav"><a href="opportunities.html">Opportunities</a><a href="new-vendors.html">New Vendors</a><a href="invoice.html">Submit Invoice</a><a href="upload.html">Upload Docs</a><a href="cleaner-roster.html">Crew Changes</a><a class="hubbtn" href="./">Vendor Hub</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Vendor Hub</a> / Snow Service Report</div>
+    <h1>Snow &amp; Ice Service Report</h1>
+    <p>Fill this out at the site for every snow visit: where you were, when, what you did, and before-and-after photos. City Wide uses this report to verify service and pay you.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="warnbox"><b>Fill this out at the site, before you leave, for every snow visit.</b>
+  One report per address. Report only time actually spent working: truck time while the truck is plowing or spreading, and shovel time per person while they are shoveling. A parked truck or a crew member riding along is not working time.</div>
+  <form id="theform" novalidate>
+    <div class="panel">
+      <h3>1. Who is reporting</h3>
+      <div class="row">
+        <div><label class="f">Company name <span class="req">*</span></label><input id="company"></div>
+        <div><label class="f">Crew lead on site <span class="req">*</span></label><input id="lead"></div>
+        <div><label class="f">Email <span class="req">*</span></label><input id="email" type="email"></div>
+        <div><label class="f">Phone <span class="req">*</span></label><input id="phone" type="tel"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>2. Where</h3>
+      <div class="row">
+        <div><label class="f">Property or business name <span class="req">*</span></label><input id="property"></div>
+        <div><label class="f">Full address <span class="req">*</span></label><input id="address"></div>
+      </div>
+      <div style="margin-top:12px"><label class="f">Confirm your location</label>
+        <div class="gps"><button type="button" class="btn outline" id="gpsBtn">Capture my GPS location</button><span class="st" id="gpsSt">Not captured yet. Tap while you're at the site.</span></div>
+        <div class="hint">Reports without a location are flagged for review. By capturing it you agree to City Wide recording the GPS position and time of this report to verify service.</div></div>
+    </div>
+    <div class="panel">
+      <h3>3. When</h3>
+      <div class="row">
+        <div><label class="f">Date of service <span class="req">*</span></label><input id="date" type="date"></div>
+        <div><label class="f">Total crew on site, incl. driver <span class="req">*</span></label><input id="crew" type="number" min="1" inputmode="numeric"></div>
+        <div><label class="f">Time you arrived <span class="req">*</span></label><input id="arrived" type="time"></div>
+        <div><label class="f">Time you left <span class="req">*</span></label><input id="left" type="time"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>4. What you did</h3>
+      <div class="ticks" id="work">
+        <label><input type="checkbox" value="Truck plowing"><span>Truck plowing<small>Lots, drive lanes, routes</small></span></label>
+        <label><input type="checkbox" value="Truck spreading ice melt"><span>Truck spreading ice melt</span></label>
+        <label><input type="checkbox" value="Hand shoveling"><span>Hand shoveling<small>Walkways, ramps, entrances</small></span></label>
+        <label><input type="checkbox" value="Hand spreading ice melt"><span>Hand spreading ice melt</span></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div><label class="f">Truck hours (plowing / spreading only)</label><input id="truckHrs" type="number" min="0" step="0.25" inputmode="decimal" placeholder="0"></div>
+        <div><label class="f">Shovel hours (total person-hours)</label><input id="shovelHrs" type="number" min="0" step="0.25" inputmode="decimal" placeholder="0"><div class="hint">2 people shoveling 1 hour = 2</div></div>
+        <div><label class="f">Bags of ice melt used</label><input id="bags" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div style="margin-top:12px"><label class="f">Describe exactly what was done <span class="req">*</span></label>
+        <textarea id="desc" placeholder="Which lots and walkways, snow depth, anything not done and why"></textarea></div>
+      <div style="margin-top:12px" class="photos"><label class="f">Before and after photos <span class="hint" id="photoCount">0 of 4</span></label>
+        <input id="photoIn" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
+      <label class="ack" style="display:flex;gap:10px;margin-top:14px;font-size:13px"><input type="checkbox" id="cert" style="width:18px;height:18px;flex:none;accent-color:var(--red)"><span>I confirm this report shows only the time and materials actually used at this site. <span class="req">*</span></span></label>
+      <div class="submit">
+        <button class="btn solid" type="submit" id="sendbtn">Send Snow Report</button>
+        <span class="msg" id="msg"></span>
+      </div>
+    </div>
+  </form>
+
+  <div id="doneview" class="hidden">
+    <div class="panel done">
+      <div class="check">&#10003;</div>
+      <h2>Snow report received</h2>
+      <p id="donetext"></p>
+      <div class="submit" style="justify-content:center"><a class="btn outline" href="./">Back to the Vendor Hub</a><button class="btn solid" type="button" onclick="location.reload()">Report another address</button></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>CAVU NC LLC dba City Wide Facility Solutions &middot; Vendor Resource Hub</div>
+    <div>Questions? (919) 909-2008</div>
+  </div>
+</footer>
+<script>
+var ENDPOINT = "https://script.google.com/macros/s/AKfycby3bAwpQBnvPWilYCO1C1Y1d1lmmYvpPzMLeKby3q3TfYooGTOLChwSm7zQ_0EWygHfiA/exec";
+var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function $(id){ return document.getElementById(id); }
+function v(id){ var el = $(id); return el ? String(el.value || "").trim() : ""; }
+document.addEventListener("input", function(e){ if(e.target.classList) e.target.classList.remove("bad"); });
+document.addEventListener("change", function(e){ if(e.target.classList) e.target.classList.remove("bad"); });
+function flag(bad, msgText){
+  var msg = $("msg"); msg.className = "msg err";
+  bad.forEach(function(el){ el.classList.add("bad"); });
+  msg.textContent = msgText || "Please fill in the highlighted fields.";
+  bad[0].scrollIntoView({behavior:"smooth", block:"center"});
+}
+function send(payload, btnLabel, onOk){
+  var btn = $("sendbtn"), msg = $("msg"); msg.textContent = ""; btn.disabled = true; btn.textContent = "Sending...";
+  fetch(ENDPOINT, {method:"POST", body:JSON.stringify(payload), headers:{"Content-Type":"text/plain;charset=utf-8"}})
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error(res && res.error ? res.error : "Something went wrong");
+      onOk(); $("theform").classList.add("hidden"); $("doneview").classList.remove("hidden");
+      window.scrollTo({top:0, behavior:"smooth"});
+    })
+    .catch(function(err){
+      btn.disabled = false; btn.textContent = btnLabel; msg.className = "msg err";
+      msg.textContent = "We could not send that (" + err.message + "). Please try again, or call (919) 909-2008.";
+    });
+}
+
+var gps = null, photos = [];
+(function(){ var d = new Date(); $("date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+$("gpsBtn").onclick = function(){
+  var st = $("gpsSt");
+  if(!navigator.geolocation){ st.textContent = "This phone can't share location."; return; }
+  st.textContent = "Getting location..."; st.className = "st";
+  navigator.geolocation.getCurrentPosition(function(p){
+    gps = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy), at: new Date().toISOString() };
+    st.textContent = "Location captured (within " + gps.acc + " m)."; st.className = "st ok";
+  }, function(){ st.textContent = "Couldn't get location. Check location permission and try again."; }, {enableHighAccuracy:true, timeout:15000});
+};
+$("photoIn").addEventListener("change", function(){
+  var files = Array.prototype.slice.call(this.files || []); this.value = "";
+  files.forEach(function(f){
+    if(photos.length >= 4 || !/^image\//.test(f.type)) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function(){
+      var s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      if(photos.length < 4){ photos.push({ type:"image/jpeg", data: c.toDataURL("image/jpeg", 0.8).split(",")[1] }); draw(); }
+    };
+    img.src = url;
+  });
+});
+function draw(){
+  var t = $("thumbs"); t.innerHTML = "";
+  photos.forEach(function(p, i){
+    var d = document.createElement("div");
+    d.innerHTML = '<img alt="Photo ' + (i + 1) + '" src="data:image/jpeg;base64,' + p.data + '"><button type="button" aria-label="Remove photo">&times;</button>';
+    d.querySelector("button").onclick = function(){ photos.splice(i, 1); draw(); };
+    t.appendChild(d);
+  });
+  $("photoCount").textContent = photos.length + " of 4";
+}
+$("theform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var bad = ["company","lead","email","phone","property","address","date","crew","arrived","left","desc"].map($).filter(function(el){ return !el.value.trim(); });
+  if(v("email") && !EMAIL_RE.test(v("email"))) bad.push($("email"));
+  var work = Array.prototype.filter.call(document.querySelectorAll("#work input"), function(c){ return c.checked; }).map(function(c){ return c.value; });
+  if(!work.length){ $("work").classList.add("bad"); bad.push($("work")); }
+  if(!$("cert").checked) bad.push($("cert").parentNode);
+  if(v("arrived") && v("left") && v("left") <= v("arrived") ) { /* overnight allowed */ }
+  if(bad.length) return flag(bad);
+  var payload = { formType:"snow", company:v("company"), lead:v("lead"), email:v("email"), phone:v("phone"),
+    property:v("property"), address:v("address"), gps:gps, date:v("date"), crew:v("crew"), arrived:v("arrived"), left:v("left"),
+    work:work, truckHrs:v("truckHrs"), shovelHrs:v("shovelHrs"), bags:v("bags"), desc:v("desc"), photos:photos };
+  send(payload, "Send Snow Report", function(){
+    $("donetext").textContent = "City Wide has your snow report for " + payload.property + " on " + payload.date + (gps ? "" : ". No location was captured, so this report will be reviewed") + ". A copy is on its way to " + payload.email + ".";
+  });
+});
+</script>
+</body>
+</html>
